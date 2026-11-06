@@ -1,5 +1,6 @@
 from fastapi import FastAPI, status
 from pydantic import BaseModel, Field
+from fastapi_starter.config import settings
 
 class QueryRequest(BaseModel):
     query: str = Field(
@@ -8,7 +9,10 @@ class QueryRequest(BaseModel):
     )
 
 
-app = FastAPI()
+app = FastAPI(
+    title = settings.APP_NAME,
+    debug = settings.DEBUG
+)
 
 @app.get("/")
 async def root():
@@ -24,4 +28,14 @@ async def query(item : QueryRequest):
     return {
         "query" : item.query,
         "message" : "query recieved"
+    }
+
+
+@app.get("/config-check")
+async def config_check():
+    return {
+        "app_name": settings.APP_NAME,
+        "environment": settings.APP_ENV,
+        "debug": settings.DEBUG,
+        "log_level": settings.LOG_LEVEL
     }

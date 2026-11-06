@@ -10,7 +10,8 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi",
     "uvicorn",
-    "httpx"
+    "httpx",
+    "pydantic-settings",
 ]
 
 [dependency-groups]
