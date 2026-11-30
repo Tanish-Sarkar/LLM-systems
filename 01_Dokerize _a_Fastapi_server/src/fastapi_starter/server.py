@@ -1,6 +1,7 @@
 from fastapi import FastAPI, status
 from pydantic import BaseModel, Field
 from fastapi_starter.config import settings
+from fastapi_starter.logging_config import setup_logger
 
 class QueryRequest(BaseModel):
     query: str = Field(
@@ -8,6 +9,7 @@ class QueryRequest(BaseModel):
         max_length=300,
     )
 
+logger = setup_logger()
 
 app = FastAPI(
     title = settings.APP_NAME,
