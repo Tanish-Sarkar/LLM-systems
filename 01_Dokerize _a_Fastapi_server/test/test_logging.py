@@ -71,7 +71,6 @@ def test_json_formatter_without_exception():
     assert "exception" not in log_data
 
 
-
 def test_logger_respects_log_level():
     logger = logging.getLogger("test_level_logger")
 
