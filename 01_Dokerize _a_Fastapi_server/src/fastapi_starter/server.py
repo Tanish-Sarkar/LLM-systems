@@ -18,6 +18,8 @@ app = FastAPI(
 
 @app.get("/")
 async def root():
+    logger.warning("TEST: Application warning log")
+    logger.info("TEST: Application info log")
     return {"message" : "welcome to the world server"}
 
 @app.get("/health")

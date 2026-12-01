@@ -1,6 +1,7 @@
 import logging
 import json
 from datetime import datetime, timezone
+from fastapi_starter.config import settings
 
 class JSONFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
@@ -14,6 +15,9 @@ class JSONFormatter(logging.Formatter):
             "message": record.getMessage(),
             "module": record.module
         }
+
+        if record.exc_info:
+            log_data["exception"] = self.formatException(record.exc_info)
 
         return json.dumps(log_data)
 
@@ -31,5 +35,5 @@ def setup_logger():
         handler.setFormatter(formatter)
         logger.addHandler(handler)
 
-    logger.setLevel(logging.INFO)
+    logger.setLevel(getattr(logging, settings.LOG_LEVEL.upper()))
     return logger
